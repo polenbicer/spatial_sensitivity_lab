@@ -78,6 +78,13 @@ function MapFrame({
   return <iframe title={`${city} urban cooling priority map`} srcDoc={html} />;
 }
 
+const THESIS_MAPS = [
+  { src: "/figures/indicators.png", width: 1972, height: 1338, title: "The three indicators by neighbourhood", alt: "Six maps: surface temperature, public green deficit and low median income as within-city percentiles in Brussels and Amsterdam.", note: "Within-city percentiles; the two cities are not compared with each other. 116 of 145 areas in Brussels and 108 of 110 in Amsterdam have complete data." },
+  { src: "/figures/scenarios_top_quartile.png", width: 1957, height: 1105, title: "Number of weighting scenarios that place a neighbourhood in the top quartile", alt: "Maps of Brussels and Amsterdam coloured by the number of the four weighting scenarios in which each neighbourhood is in the top quartile.", note: "Fifteen neighbourhoods in each city are in the top quartile in all four scenarios; 45 in Brussels and 42 in Amsterdam are in it in at least one." },
+  { src: "/figures/brussels_exploratory_model.png", width: 1659, height: 1248, title: "Exploratory model for the City of Brussels", alt: "Two maps of the City of Brussels showing how often each area is in the top quartile across weight combinations, with two green indicators.", note: "Share of 826 weight combinations in which each of 29 areas is in the top quartile, with two different green indicators. Open-data model by the researcher, not the City's own indicator." },
+  { src: "/figures/amsterdam_heat_risk.png", width: 1380, height: 816, title: "Municipal heat-risk score in Amsterdam", alt: "Map of Amsterdam buurten coloured by the total score of the municipal heat-risk map.", note: "Total score of the municipal heat-risk map for 498 buurten. Source: Gemeente Amsterdam open data, downloaded 15 November 2026." },
+];
+
 export default function ResearchInterface() {
   const [city, setCity] = useState<City>("Amsterdam"),
     [scenario, setScenario] = useState<Scenario>("priority_balanced"),
@@ -638,6 +645,17 @@ export default function ResearchInterface() {
         </div>
       </section>
       </div></details>
+      </section>
+      <section className="lab-chapter" id="thesis-maps" aria-labelledby="thesis-maps-title">
+        <header className="chapter-header"><p className="eyebrow">06 · Maps</p><h2 id="thesis-maps-title">Maps used in the thesis</h2></header>
+        <div className="thesis-maps">
+          {THESIS_MAPS.map(({ src, width, height, alt, title, note }) => (
+            <figure key={src}>
+              <a href={src}><img src={src} width={width} height={height} alt={alt} loading="lazy" /></a>
+              <figcaption><b>{title}</b><span>{note}</span></figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
       <footer>
         <b>Spatial Sensitivity Lab</b>

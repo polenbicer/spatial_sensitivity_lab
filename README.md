@@ -42,3 +42,7 @@ New page `/city-criteria`, built by `python3 scripts/build_city_criteria.py` int
 - **Brussels:** the five criteria the City of Brussels declared for its heat-island study (temperature, population density, age, income, access to green), using Monitoring des Quartiers tables 2259, 2333 and 2338 (IBSA), tested with the rule fixed in the thesis before results were seen (weights 10–40% in 5-point steps; top quartile; consistent ≥ 3/4 of combinations, inconsistent < 1/4). Variants for the set of areas and the green indicator are all reported.
 - **Amsterdam:** the municipal heat-risk map (`risicokaarten_tauw` FeatureServer, 498 buurten) is reproduced as the mean of four category means and compared with the lab's wijk rankings (population-weighted, matched by buurt name).
 - **Data access:** the analysis environment has no direct internet access, so `.github/workflows/fetch-sources.yml` downloads the raw files (`scripts/fetch_extra_sources.py`, `scripts/crawl_mdq_indicators.py`) into `data/source/extra/`.
+
+## Maps (19 December 2026)
+
+Four static maps used in the thesis were added at the bottom of the main page (`public/figures/`, Turkish versions in `public/figures/tr/`). They are drawn by `scripts/draw_thesis_maps.py` and `scripts/draw_thesis_maps_tr.py` from data already in this repository. Scores, weights and indicators are unchanged (v0.5.1).
